@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olea — Wood-Fired Mediterranean</title>
+<meta name="description" content="Olea is a wood-fired kitchen on the harbor — coastal Mediterranean small plates, mains, and drinks cooked over live fire. View the menu, hours, and reserve a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: oklch(24% 0.02 55);
+    --ink-soft: oklch(38% 0.03 55);
+    --muted: oklch(56% 0.03 60);
+    --paper: oklch(97% 0.014 80);
+    --paper2: oklch(93% 0.026 75);
+    --line: oklch(85% 0.03 70);
+    --terracotta: oklch(58% 0.15 40);
+    --terracotta-dark: oklch(46% 0.14 38);
+    --olive: oklch(52% 0.08 125);
+    --cream: oklch(96% 0.02 80);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Jost','Century Gothic',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bodoni Moda',Georgia,'Times New Roman',serif; margin:0; font-weight:500;}
+  p{margin:0;}
+  a{color:var(--terracotta); text-decoration:none;}
+  a:hover{color:var(--terracotta-dark);}
+  svg{display:block;}
+  button{font-family:inherit;}
+  .container{max-width:1180px; margin:0 auto; padding-left:clamp(20px,5vw,64px); padding-right:clamp(20px,5vw,64px);}
+  .eyebrow{font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--terracotta); font-weight:600;}
+
+  /* NAV */
+  .nav{position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:82px;}
+  .wordmark{display:flex; align-items:center; gap:9px; color:var(--ink);}
+  .wordmark span{font-family:'Bodoni Moda',serif; font-size:23px; letter-spacing:0.14em; font-weight:500;}
+  .nav-links{display:flex; align-items:center; gap:38px; list-style:none; margin:0; padding:0;}
+  .nav-links a{color:var(--ink-soft); font-size:15px; letter-spacing:0.02em;}
+  .nav-links a:hover{color:var(--terracotta);}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:13px 26px; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; font-weight:500; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s,border-color .15s;}
+  .btn-primary{background:var(--terracotta); color:var(--cream); border:1px solid var(--terracotta);}
+  .btn-primary:hover{background:var(--terracotta-dark); border-color:var(--terracotta-dark); color:var(--cream);}
+  .btn-outline{background:transparent; color:var(--ink); border:1px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+  .btn-nav{min-height:44px; padding:10px 20px; font-size:13px; border:1px solid var(--ink); color:var(--ink); background:transparent;}
+  .btn-nav:hover{background:var(--ink); color:var(--paper);}
+  .btn-cream{background:transparent; color:var(--cream); border:1px solid var(--cream);}
+  .btn-cream:hover{background:var(--cream); color:var(--terracotta-dark);}
+
+  /* HERO */
+  .hero{padding-top:clamp(48px,7vw,84px); padding-bottom:clamp(56px,8vw,96px);}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.85fr; gap:56px; align-items:center;}
+  .hero h1{font-size:clamp(36px,6vw,68px); line-height:1.04; margin-top:18px; letter-spacing:-0.01em;}
+  .hero p.sub{margin-top:22px; font-size:17px; line-height:1.65; color:var(--ink-soft); max-width:46ch;}
+  .hero-ctas{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .hero-meta{display:flex; align-items:center; gap:10px; margin-top:38px; color:var(--muted); font-size:14px;}
+  .hero-visual{aspect-ratio:1/1; width:100%; max-width:440px; margin:0 auto;}
+
+  /* PILLARS */
+  .pillars{padding:clamp(56px,8vw,88px) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .pillars-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:44px;}
+  .pillar-icon{width:56px; height:56px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; margin-bottom:22px;}
+  .pillars h3{font-size:20px; margin-bottom:10px;}
+  .pillars p{font-size:14.5px; line-height:1.6; color:var(--muted); max-width:32ch;}
+
+  /* MENU */
+  .menu-section{background:var(--paper2); padding:clamp(64px,9vw,104px) 0;}
+  .menu-head{max-width:640px;}
+  .menu-head h2{font-size:clamp(30px,4vw,44px); margin-top:14px;}
+  .menu-head p{margin-top:16px; font-size:15.5px; line-height:1.6; color:var(--ink-soft);}
+  .tabs-wrap{position:relative; margin-top:48px;}
+  .tabs{display:flex; gap:clamp(18px,3vw,40px); border-bottom:1px solid var(--line); overflow-x:auto; padding-bottom:1px; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs-fade{position:absolute; top:0; right:0; bottom:1px; width:40px; background:linear-gradient(to right, transparent, var(--paper2)); pointer-events:none; display:none;}
+  @media (max-width:560px){ .tabs-fade{display:block;} }
+  .tab{background:none; border:none; border-bottom:2px solid transparent; color:var(--muted); font-family:'Jost',sans-serif; font-weight:500; font-size:15px; letter-spacing:0.05em; text-transform:uppercase; padding:14px 2px 16px; margin:-14px 0 0; cursor:pointer; white-space:nowrap;}
+  .tab.active{color:var(--terracotta); border-bottom-color:var(--terracotta); font-weight:600;}
+  .menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px 48px; margin-top:44px;}
+  .menu-grid[hidden]{display:none;}
+  .item-name-row{display:flex; align-items:baseline; gap:10px;}
+  .item-name{font-family:'Bodoni Moda',serif; font-size:19px; color:var(--ink);}
+  .item-leader{flex:1; border-bottom:1px dotted var(--line); transform:translateY(-5px); min-width:16px;}
+  .item-price{font-family:'Jost',sans-serif; font-size:16px; color:var(--terracotta); flex-shrink:0;}
+  .item-desc{font-size:14px; font-style:italic; color:var(--muted); margin-top:5px;}
+
+  /* VISIT */
+  .visit{padding:clamp(64px,9vw,104px) 0;}
+  .visit-grid{display:grid; grid-template-columns:1fr 0.85fr; gap:64px;}
+  .visit h2{font-size:clamp(28px,4vw,40px); margin-top:14px;}
+  .visit-row{display:flex; align-items:flex-start; gap:14px; margin-top:22px;}
+  .visit-row svg{color:var(--terracotta); flex-shrink:0; margin-top:2px;}
+  .visit-row .label{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:3px;}
+  .visit-row .val{font-size:15.5px; color:var(--ink-soft); line-height:1.5;}
+  .hours-table{margin-top:6px; font-size:15px;}
+  .hours-table div{display:flex; justify-content:space-between; gap:20px; padding:4px 0; border-bottom:1px solid var(--line); color:var(--ink-soft); max-width:280px;}
+  .hours-table div:last-child{border-bottom:none;}
+  .reserve-card{border:1px solid var(--line); padding:clamp(28px,4vw,44px); background:var(--paper);}
+  .reserve-card h3{font-size:24px;}
+  .reserve-card p{margin-top:14px; font-size:14.5px; line-height:1.6; color:var(--ink-soft);}
+  .reserve-card .btn{margin-top:24px; width:100%;}
+  .reserve-card .note{margin-top:16px; font-size:13px; color:var(--muted);}
+
+  /* CTA BANNER */
+  .cta-banner{background:var(--terracotta); color:var(--cream); padding:clamp(56px,8vw,80px) 0; text-align:center;}
+  .cta-banner .eyebrow{color:var(--cream); opacity:.85;}
+  .cta-banner h2{color:var(--cream); font-size:clamp(28px,4.5vw,46px); margin-top:14px;}
+  .cta-banner .btn{margin-top:30px;}
+
+  /* FOOTER */
+  .footer{background:var(--ink); color:var(--paper2); padding:clamp(56px,7vw,80px) 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px;}
+  .footer .wordmark span{color:var(--cream);}
+  .footer .wordmark svg{color:var(--terracotta);}
+  .footer-tag{margin-top:16px; font-size:14px; color:oklch(75% 0.02 70); max-width:26ch; line-height:1.6;}
+  .footer h4{font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:oklch(75% 0.02 70); margin-bottom:16px; font-family:'Jost',sans-serif; font-weight:500;}
+  .footer-links{display:flex; flex-direction:column; gap:11px;}
+  .footer-links a{color:oklch(88% 0.015 75); font-size:14.5px; display:flex; align-items:center; gap:9px;}
+  .footer-links a:hover{color:var(--cream);}
+  .footer-bottom{margin-top:56px; padding-top:24px; border-top:1px solid oklch(38% 0.02 60); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; color:oklch(62% 0.02 65);}
+
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1; max-width:260px; margin-bottom:8px;}
+    .pillars-grid{grid-template-columns:1fr; gap:36px;}
+    .visit-grid{grid-template-columns:1fr; gap:48px;}
+    .nav-links{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr; row-gap:36px;}
+  }
+  @media (max-width: 560px){
+    .menu-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr; row-gap:32px;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--terracotta)">
+        <path d="M4 20c4-6 8-10 16-16"/>
+        <ellipse cx="9" cy="14" rx="2.6" ry="1.4" transform="rotate(-40 9 14)"/>
+        <ellipse cx="13" cy="10" rx="2.6" ry="1.4" transform="rotate(-40 13 10)"/>
+        <ellipse cx="17" cy="6" rx="2.2" ry="1.2" transform="rotate(-40 17 6)"/>
+      </svg>
+      <span>OLEA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn btn-nav" href="#visit">Reserve</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Coastal Mediterranean &middot; Wood-Fired</div>
+      <h1>Fire, olive oil,<br>and the coast.</h1>
+      <p class="sub">Olea is a wood-fired kitchen built around the coastline of the Mediterranean — simple, seasonal plates cooked over live fire and finished with good olive oil.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">View the Menu</a>
+        <a href="#visit" class="btn btn-outline">Reserve a Table</a>
+      </div>
+      <div class="hero-meta">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+        Open Tuesday–Sunday, from 5pm
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 480 480" width="100%" height="100%" fill="none">
+        <circle cx="240" cy="234" r="178" stroke="var(--line)" stroke-width="1.5"/>
+        <circle cx="240" cy="234" r="140" stroke="var(--line)" stroke-width="1"/>
+        <g stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M104 336c62-92 132-152 254-192"/>
+        </g>
+        <g fill="var(--olive)">
+          <ellipse cx="166" cy="284" rx="16" ry="9" transform="rotate(-35 166 284)"/>
+          <ellipse cx="206" cy="249" rx="16" ry="9" transform="rotate(-35 206 249)"/>
+          <ellipse cx="248" cy="212" rx="15" ry="8.5" transform="rotate(-35 248 212)"/>
+          <ellipse cx="290" cy="176" rx="14" ry="8" transform="rotate(-35 290 176)"/>
+          <ellipse cx="326" cy="146" rx="12" ry="7" transform="rotate(-35 326 146)"/>
+        </g>
+        <g fill="var(--terracotta)">
+          <circle cx="190" cy="272" r="5.5"/>
+          <circle cx="231" cy="234" r="5.5"/>
+          <circle cx="268" cy="196" r="5"/>
+        </g>
+        <g transform="translate(336,330)">
+          <circle cx="0" cy="0" r="48" fill="var(--paper)" stroke="var(--terracotta)" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="35" fill="none" stroke="var(--terracotta-dark)" stroke-width="1"/>
+          <g stroke="var(--terracotta-dark)" stroke-width="1">
+            <path d="M0 -35 L0 35"/>
+            <path d="M-30 -17 L30 17"/>
+            <path d="M-30 17 L30 -17"/>
+            <path d="M-17 -30 L17 30"/>
+            <path d="M-17 30 L17 -30"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="pillars" id="story">
+  <div class="container pillars-grid">
+    <div>
+      <div class="pillar-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c3.5 0 6-2.4 6-6.2 0-2.8-1.6-4.6-2.9-6.4-.2 1.7-1.1 2.6-2 2.2.7-2.4-.6-4.4-2-5.4-.7 2.3-2.1 3.3-2.1 5.6 0 1 .4 1.7 1 2.3-1.6-.1-2.6-1.3-3-2.8C6.4 11.7 6 13.2 6 14.8 6 18.6 8.5 21 12 21Z"/>
+        </svg>
+      </div>
+      <h3>Live Fire</h3>
+      <p>Vegetables, whole fish, and cuts from the charcoal hearth and wood oven — nothing from a fryer.</p>
+    </div>
+    <div>
+      <div class="pillar-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21v-9"/>
+          <path d="M12 12c0-4.5-3.8-6.5-8-6.5C4 10 6.8 13 12 12Z"/>
+          <path d="M12 14c0-3.8 3.2-5.5 6.5-5.5.4 3.8-2 6-6.5 5.5Z"/>
+        </svg>
+      </div>
+      <h3>Seasonal &amp; Local</h3>
+      <p>A menu that shifts with what's ripe, caught, and worth cooking that week.</p>
+    </div>
+    <div>
+      <div class="pillar-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20c4-6 8-10 16-16"/>
+          <ellipse cx="9" cy="14" rx="2.6" ry="1.4" transform="rotate(-40 9 14)"/>
+          <ellipse cx="13" cy="10" rx="2.6" ry="1.4" transform="rotate(-40 13 10)"/>
+          <ellipse cx="17" cy="6" rx="2.2" ry="1.2" transform="rotate(-40 17 6)"/>
+        </svg>
+      </div>
+      <h3>Coastal Pantry</h3>
+      <p>Good olive oil, citrus, herbs, and bread — the backbone of every plate we send out.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-head">
+      <div class="eyebrow">The Menu</div>
+      <h2>What We're Cooking</h2>
+      <p>A living menu that follows the season and the boats — ask your server what's new today.</p>
+    </div>
+    <div class="tabs-wrap">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="starters">Small Plates</button>
+        <button class="tab" data-cat="mains">Mains</button>
+        <button class="tab" data-cat="fire">Wood-Fired</button>
+        <button class="tab" data-cat="desserts">Desserts</button>
+        <button class="tab" data-cat="drinks">Drinks</button>
+      </div>
+      <div class="tabs-fade" aria-hidden="true"></div>
+    </div>
+
+    <div class="menu-grid" data-group="starters">
+      <div><div class="item-name-row"><span class="item-name">Marinated Castelvetrano Olives</span><span class="item-leader"></span><span class="item-price">$7</span></div><div class="item-desc">Chili, orange zest, rosemary</div></div>
+      <div><div class="item-name-row"><span class="item-name">Whipped Feta &amp; Charred Peppers</span><span class="item-leader"></span><span class="item-price">$12</span></div><div class="item-desc">Warm honey, grilled flatbread</div></div>
+      <div><div class="item-name-row"><span class="item-name">Grilled Octopus</span><span class="item-leader"></span><span class="item-price">$18</span></div><div class="item-desc">White bean purée, salsa verde, lemon</div></div>
+      <div><div class="item-name-row"><span class="item-name">Heirloom Tomato &amp; Burrata</span><span class="item-leader"></span><span class="item-price">$15</span></div><div class="item-desc">Basil oil, aged balsamic, sea salt</div></div>
+    </div>
+
+    <div class="menu-grid" data-group="mains" hidden>
+      <div><div class="item-name-row"><span class="item-name">Saffron Risotto</span><span class="item-leader"></span><span class="item-price">$24</span></div><div class="item-desc">Market vegetables, pecorino, brown butter</div></div>
+      <div><div class="item-name-row"><span class="item-name">Handmade Orecchiette</span><span class="item-leader"></span><span class="item-price">$26</span></div><div class="item-desc">'Nduja, broccoli rabe, chili</div></div>
+      <div><div class="item-name-row"><span class="item-name">Roasted Cauliflower Steak</span><span class="item-leader"></span><span class="item-price">$22</span></div><div class="item-desc">Tahini, pomegranate, herb oil — v</div></div>
+      <div><div class="item-name-row"><span class="item-name">Pan-Seared Halibut</span><span class="item-leader"></span><span class="item-price">$33</span></div><div class="item-desc">Braised fennel, saffron broth, gremolata</div></div>
+    </div>
+
+    <div class="menu-grid" data-group="fire" hidden>
+      <div><div class="item-name-row"><span class="item-name">Whole Grilled Branzino</span><span class="item-leader"></span><span class="item-price">$34</span></div><div class="item-desc">Fennel, preserved lemon, olive oil</div></div>
+      <div><div class="item-name-row"><span class="item-name">Fire-Roasted Half Chicken</span><span class="item-leader"></span><span class="item-price">$27</span></div><div class="item-desc">Sumac, garlic yogurt, charred lemon</div></div>
+      <div><div class="item-name-row"><span class="item-name">Grilled Ribeye, 14oz</span><span class="item-leader"></span><span class="item-price">$46</span></div><div class="item-desc">Salsa verde, roasted bone marrow</div></div>
+      <div><div class="item-name-row"><span class="item-name">Wood-Fired Flatbread</span><span class="item-leader"></span><span class="item-price">$19</span></div><div class="item-desc">'Nduja, honey, stracciatella</div></div>
+    </div>
+
+    <div class="menu-grid" data-group="desserts" hidden>
+      <div><div class="item-name-row"><span class="item-name">Olive Oil Cake</span><span class="item-leader"></span><span class="item-price">$11</span></div><div class="item-desc">Citrus glaze, crème fraîche, candied orange</div></div>
+      <div><div class="item-name-row"><span class="item-name">Pistachio Baklava</span><span class="item-leader"></span><span class="item-price">$10</span></div><div class="item-desc">Orange blossom honey, vanilla gelato</div></div>
+      <div><div class="item-name-row"><span class="item-name">Dark Chocolate Budino</span><span class="item-leader"></span><span class="item-price">$12</span></div><div class="item-desc">Sea salt, espresso, whipped cream</div></div>
+      <div><div class="item-name-row"><span class="item-name">Affogato</span><span class="item-leader"></span><span class="item-price">$9</span></div><div class="item-desc">Vanilla gelato, espresso, amaretti crumble</div></div>
+    </div>
+
+    <div class="menu-grid" data-group="drinks" hidden>
+      <div><div class="item-name-row"><span class="item-name">House Sangria</span><span class="item-leader"></span><span class="item-price">$14</span></div><div class="item-desc">Red wine, stone fruit, orange, brandy</div></div>
+      <div><div class="item-name-row"><span class="item-name">Aperol Spritz</span><span class="item-leader"></span><span class="item-price">$13</span></div><div class="item-desc">Prosecco, soda, orange</div></div>
+      <div><div class="item-name-row"><span class="item-name">Negroni</span><span class="item-leader"></span><span class="item-price">$15</span></div><div class="item-desc">Gin, Campari, sweet vermouth</div></div>
+      <div><div class="item-name-row"><span class="item-name">Espresso Martini</span><span class="item-leader"></span><span class="item-price">$15</span></div><div class="item-desc">Vodka, espresso, coffee liqueur</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="container visit-grid">
+    <div>
+      <div class="eyebrow">Visit</div>
+      <h2>Find Us on the Harbor</h2>
+      <div class="visit-row">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-6.1 6.5-11A6.5 6.5 0 0 0 5.5 10c0 4.9 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <div><div class="label">Address</div><div class="val">118 Harbor Row, Pier District</div></div>
+      </div>
+      <div class="visit-row">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3l1.4 4.2-2 1.6a12 12 0 0 0 5.3 5.3l1.6-2 4.2 1.4v3a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 4.5 5.1 1.5 1.5 0 0 1 6 3.5Z"/></svg>
+        <div><div class="label">Phone</div><div class="val"><a href="tel:+14155550128">(415) 555-0128</a></div></div>
+      </div>
+      <div class="visit-row">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="1.2"/><path d="M4 7l8 6 8-6"/></svg>
+        <div><div class="label">Email</div><div class="val"><a href="mailto:hello@olea.example">hello@olea.example</a></div></div>
+      </div>
+      <div class="visit-row">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+        <div>
+          <div class="label">Hours</div>
+          <div class="hours-table">
+            <div><span>Monday</span><span>Closed</span></div>
+            <div><span>Tue – Thu</span><span>5:00 – 10:00pm</span></div>
+            <div><span>Fri – Sat</span><span>5:00 – 11:00pm</span></div>
+            <div><span>Sunday</span><span>5:00 – 9:00pm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reserve-card">
+      <h3>Reserve a Table</h3>
+      <p>Parties of six or fewer can book online. For larger groups or private events, call us directly and we'll take care of the rest.</p>
+      <a href="#" class="btn btn-primary">Book a Table</a>
+      <div class="note">Walk-ins are always welcome at the bar.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="eyebrow">Join Us</div>
+    <h2>Reserve Your Table Tonight</h2>
+    <a href="#visit" class="btn btn-cream">Reserve Now</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="#top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20c4-6 8-10 16-16"/>
+          <ellipse cx="9" cy="14" rx="2.6" ry="1.4" transform="rotate(-40 9 14)"/>
+          <ellipse cx="13" cy="10" rx="2.6" ry="1.4" transform="rotate(-40 13 10)"/>
+          <ellipse cx="17" cy="6" rx="2.2" ry="1.2" transform="rotate(-40 17 6)"/>
+        </svg>
+        <span>OLEA</span>
+      </a>
+      <p class="footer-tag">Wood-fired Mediterranean, on the harbor.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <div class="footer-links">
+        <span>118 Harbor Row</span>
+        <span>Pier District</span>
+        <a href="tel:+14155550128">(415) 555-0128</a>
+      </div>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <div class="footer-links">
+        <span>Tue – Thu&nbsp; 5 – 10pm</span>
+        <span>Fri – Sat&nbsp; 5 – 11pm</span>
+        <span>Sunday&nbsp; 5 – 9pm</span>
+      </div>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <div class="footer-links">
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="16.2" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8.5h2.2V5.3h-2.2c-2 0-3.4 1.4-3.4 3.5v2H8.7v3h1.9V21h3.1v-7.2h2.2l.4-3h-2.6v-1.6c0-.6.3-.7.7-.7Z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Olea. All rights reserved.</span>
+    <span>118 Harbor Row, Pier District</span>
+  </div>
+</footer>
+
+<script>
+  var tabs = document.querySelectorAll('.tab');
+  var groups = document.querySelectorAll('.menu-grid');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      var cat = tab.getAttribute('data-cat');
+      groups.forEach(function(g){
+        g.hidden = g.getAttribute('data-group') !== cat;
+      });
+    });
+  });
+</script>
+</body>
+</html>
